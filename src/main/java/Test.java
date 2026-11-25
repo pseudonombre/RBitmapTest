@@ -1,5 +1,7 @@
 import org.roaringbitmap.RoaringBitmap;
 
+import java.util.HashSet;
+
 public class Test {
 
     public static void main(String[] args) {
@@ -21,6 +23,82 @@ public class Test {
         // a "forEach" is faster than this loop, but a loop is possible:
         for(int i : rr) {
             System.out.println(i);
+        }
+    }
+
+    private long testRuntime(boolean isRoaring, int numMovies, float density){
+        // time finding users who have watched similar movies to another user.
+
+        // set up tests
+        long startTime = System.nanoTime();
+        // run tests
+        long elapsedMicros = (System.nanoTime() - startTime) / 1_000;
+        return elapsedMicros;
+    }
+
+    private long testMemory(boolean isRoaring, int numMovies, float density) throws InterruptedException{
+        // record memory for finding users who have watched similar movies to another user.
+
+        // set up tests
+        MemoryMonitor memoryMonitor = new MemoryMonitor(100);
+        Thread monitorThread = new Thread(memoryMonitor, "memory-monitor");
+        monitorThread.setDaemon(true);
+        monitorThread.start();
+
+        // run tests
+
+        Thread.sleep(1000);
+        memoryMonitor.stop();
+        monitorThread.join();
+
+        long maxMemory = (memoryMonitor.getMaxMemoryUsed() / 1024 / 1024); // in MB
+        //System.out.printf("For data set %s, data structure %s:\n", dataSet, structure);
+        System.out.println(maxMemory);
+        return maxMemory;
+    }
+
+    private HashSet findSimilarUsers(RoaringBitmap[] users, int user1, int user2){
+        return new HashSet();
+    }
+
+    private HashSet findSimilarUsers(HashSet[] users, int user1, int user2){
+        return new HashSet();
+    }
+
+    // MemoryMonitor Class taken from HW 8/9 starter code
+    private static class MemoryMonitor implements Runnable {
+        private final long intervalMillis;
+        private volatile boolean running = true;
+        private volatile long maxMemoryUsed = 0;
+
+        MemoryMonitor(long intervalMillis) {
+            this.intervalMillis = intervalMillis;
+        }
+
+        void stop() {
+            running = false;
+        }
+
+        long getMaxMemoryUsed() {
+            return maxMemoryUsed;
+        }
+
+        @Override
+        public void run() {
+            Runtime runtime = Runtime.getRuntime();
+            while (running) {
+                long usedMemory = runtime.totalMemory() - runtime.freeMemory();
+                if (usedMemory > maxMemoryUsed) {
+                    maxMemoryUsed = usedMemory;
+                }
+                //System.out.println("Current memory usage: " + (usedMemory / 1024 / 1024) + " MB");
+                try {
+                    Thread.sleep(intervalMillis);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+            }
         }
     }
 }
