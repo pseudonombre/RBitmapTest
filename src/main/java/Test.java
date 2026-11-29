@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.SQLOutput;
+import java.util.Arrays;
 import java.util.HashSet;
 
 public class Test {
@@ -21,7 +22,7 @@ public class Test {
         try (PrintWriter writer = new PrintWriter("RoaringMemory.csv")) {
         writer.println("Memory usage (MB)" + densityLabels);
         for (int movie_num : NUM_MOVIES) {
-            String currentLine = NUM_MOVIES + " movies";
+            String currentLine = movie_num + " movies";
             for (double density : DENSITIES) {
                 currentLine += "," + testMemory(true, movie_num, density);
             }
@@ -32,7 +33,7 @@ public class Test {
         try (PrintWriter writer = new PrintWriter("HashsetMemory.csv")) {
         writer.println("Memory usage (MB)" + densityLabels);
         for (int movie_num : NUM_MOVIES) {
-            String currentLine = NUM_MOVIES + " movies";
+            String currentLine = movie_num + " movies";
             for (double density : DENSITIES) {
                 currentLine += "," + testMemory(false, movie_num, density);
             }
@@ -43,7 +44,7 @@ public class Test {
         try (PrintWriter writer = new PrintWriter("RoaringRuntime.csv")) {
         writer.println("Runtime (microseconds)" + densityLabels);
         for (int movie_num : NUM_MOVIES) {
-            String currentLine = NUM_MOVIES + " movies";
+            String currentLine = movie_num + " movies";
             for (double density : DENSITIES) {
                 currentLine += "," + testRuntime(true, movie_num, density);
             }
@@ -54,7 +55,7 @@ public class Test {
         try (PrintWriter writer = new PrintWriter("HashsetRuntime.csv")) {
         writer.println("Runtime (microseconds)" + densityLabels);
         for (int movie_num : NUM_MOVIES) {
-            String currentLine = NUM_MOVIES + " movies";
+            String currentLine = movie_num + " movies";
             for (double density : DENSITIES) {
                 currentLine += "," + testRuntime(false, movie_num, density);
             }
