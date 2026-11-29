@@ -32,26 +32,39 @@ public class Test {
         // time finding users who have watched similar movies to another user.
 
         // set up tests
-        // TODO: WRITE
+        // TODO: TEST
+        User[] users = new User[STD_NUM_USERS];
+        for (int i = 0; i < STD_NUM_USERS; i++) {
+            users[i] = new User(isRoaring, numMovies, density, null);
+        }
+
         long startTime = System.nanoTime();
         // run tests
-        // TODO: WRITE
+        // TODO: TEST
+        findSimilarUsers(users);
+
         long elapsedMicros = (System.nanoTime() - startTime) / 1_000;
         return elapsedMicros;
     }
 
+    // memory monitoring code taken from HW 8/9 starter code
     private long testMemory(boolean isRoaring, int numMovies, float density) throws InterruptedException{
         // record memory for finding users who have watched similar movies to another user.
 
         // set up tests
-        // TODO: WRITE
+        // TODO: TEST
+        User[] users = new User[STD_NUM_USERS];
+        for (int i = 0; i < STD_NUM_USERS; i++) {
+            users[i] = new User(isRoaring, numMovies, density, null);
+        }
         MemoryMonitor memoryMonitor = new MemoryMonitor(100);
         Thread monitorThread = new Thread(memoryMonitor, "memory-monitor");
         monitorThread.setDaemon(true);
         monitorThread.start();
 
         // run tests
-        // TODO: WRITE
+        // TODO: TEST
+        findSimilarUsers(users);
 
         Thread.sleep(1000);
         memoryMonitor.stop();
@@ -63,32 +76,9 @@ public class Test {
         return maxMemory;
     }
 
-    private HashSet findSimilarUsers(RoaringBitmap[] users, int user1, int user2){
+    private HashSet findSimilarUsers(User[] users){
         // TODO: WRITE
         return new HashSet();
-    }
-
-    private HashSet findSimilarUsers(HashSet[] users, int user1, int user2){
-        // TODO: WRITE
-        return new HashSet();
-    }
-
-    private RoaringBitmap[] generateUsersRoaring(int numMovies, float density, int numUsers){
-        // TODO: WRITE
-        return new RoaringBitmap[] {};
-    }
-
-    private HashSet[] generateUsersHashSet(int numMovies, float density, int numUsers){
-        // TODO: WRITE
-        return new HashSet[] {};
-    }
-
-    // overloaded functions
-    private RoaringBitmap[] generateUsersRoaring(int numMovies, float density){
-        return generateUsersRoaring(numMovies, density, STD_NUM_USERS);
-    }
-    private HashSet[] generateUsersHashSet(int numMovies, float density){
-        return generateUsersHashSet(numMovies, density, STD_NUM_USERS);
     }
 
     // MemoryMonitor Class taken from HW 8/9 starter code
