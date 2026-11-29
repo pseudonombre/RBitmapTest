@@ -4,6 +4,8 @@ import java.util.HashSet;
 
 public class Test {
 
+    private static final int STD_NUM_USERS = 100;
+
     public static void main(String[] args) {
         RoaringBitmap rr = RoaringBitmap.bitmapOf(1,2,3,1000);
         RoaringBitmap rr2 = new RoaringBitmap();
@@ -30,8 +32,10 @@ public class Test {
         // time finding users who have watched similar movies to another user.
 
         // set up tests
+        // TODO: WRITE
         long startTime = System.nanoTime();
         // run tests
+        // TODO: WRITE
         long elapsedMicros = (System.nanoTime() - startTime) / 1_000;
         return elapsedMicros;
     }
@@ -40,12 +44,14 @@ public class Test {
         // record memory for finding users who have watched similar movies to another user.
 
         // set up tests
+        // TODO: WRITE
         MemoryMonitor memoryMonitor = new MemoryMonitor(100);
         Thread monitorThread = new Thread(memoryMonitor, "memory-monitor");
         monitorThread.setDaemon(true);
         monitorThread.start();
 
         // run tests
+        // TODO: WRITE
 
         Thread.sleep(1000);
         memoryMonitor.stop();
@@ -58,11 +64,31 @@ public class Test {
     }
 
     private HashSet findSimilarUsers(RoaringBitmap[] users, int user1, int user2){
+        // TODO: WRITE
         return new HashSet();
     }
 
     private HashSet findSimilarUsers(HashSet[] users, int user1, int user2){
+        // TODO: WRITE
         return new HashSet();
+    }
+
+    private RoaringBitmap[] generateUsersRoaring(int numMovies, float density, int numUsers){
+        // TODO: WRITE
+        return new RoaringBitmap[] {};
+    }
+
+    private HashSet[] generateUsersHashSet(int numMovies, float density, int numUsers){
+        // TODO: WRITE
+        return new HashSet[] {};
+    }
+
+    // overloaded functions
+    private RoaringBitmap[] generateUsersRoaring(int numMovies, float density){
+        return generateUsersRoaring(numMovies, density, STD_NUM_USERS);
+    }
+    private HashSet[] generateUsersHashSet(int numMovies, float density){
+        return generateUsersHashSet(numMovies, density, STD_NUM_USERS);
     }
 
     // MemoryMonitor Class taken from HW 8/9 starter code
