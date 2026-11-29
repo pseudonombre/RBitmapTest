@@ -3,6 +3,7 @@ import org.roaringbitmap.RoaringBitmap;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.sql.SQLOutput;
 import java.util.HashSet;
 
 public class Test {
@@ -78,6 +79,7 @@ public class Test {
         findSimilarUsers(users);
 
         long elapsedMicros = (System.nanoTime() - startTime) / 1_000;
+        System.out.println(elapsedMicros);
         return elapsedMicros;
     }
 
@@ -91,6 +93,12 @@ public class Test {
         for (int i = 0; i < STD_NUM_USERS; i++) {
             users[i] = new User(isRoaring, numMovies, density, null);
         }
+
+        // should make memory measurements less dependent on surrounding environment
+        // STILL NOT DETERMINISTIC
+        System.gc();
+        Thread.sleep(1000);
+
         MemoryMonitor memoryMonitor = new MemoryMonitor(100);
         Thread monitorThread = new Thread(memoryMonitor, "memory-monitor");
         monitorThread.setDaemon(true);
