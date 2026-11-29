@@ -1,7 +1,7 @@
 import org.roaringbitmap.RoaringBitmap;
 
-import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 
 public record User(boolean isRoaring,
         int numMovies, float density,
@@ -25,7 +25,7 @@ public record User(boolean isRoaring,
             watchedMovies = watchedMoviesRB;
         } else {
             // TODO: TEST
-            HashSet watchedMoviesHS = new HashSet<Integer>();
+            HashSet<Integer> watchedMoviesHS = new HashSet<Integer>();
             for (int i = 0; i < numMovies * density; i++) {
                 if (!watchedMoviesHS.add((int) (Math.random() * numMovies))){i--;}
             }
@@ -33,15 +33,36 @@ public record User(boolean isRoaring,
         }
     }
 
+    // calculates similarity via:
+    // numSameMovies / avgNumMoviesWatched
+    // because the vast majority of movies wil be unwatched by either party, this is a more useful metric than
+    // one that takes mutually unwatched movies into account
     public boolean isSimilarUser(User other) {
         if (numMovies != other.numMovies) { return false; }
         int totalSimilar;
         if (isRoaring){
-            // TODO: CALCULATE ROARING
+            // TODO: TEST
+            RoaringBitmap watchedMoviesRB = (RoaringBitmap) watchedMovies;
+            watchedMoviesRB = watchedMoviesRB.clone();
+            RoaringBitmap otherWatchedMoviesRB = (RoaringBitmap) other.watchedMovies;
+            int avgSize = watchedMoviesRB.getCardinality() + otherWatchedMoviesRB.getCardinality();
+            avgSize /= 2;
+            watchedMoviesRB.and(otherWatchedMoviesRB);
+            double similarity = watchedMoviesRB.getCardinality() / avgSize;
+            return similarity > SIMILARITY_THRESHOLD;
         } else {
-            // TODO: CALCULATE HASHMAP
+            // TODO: TEST
+            HashSet<Integer> watchedMoviesHS = ((HashSet<Integer>) watchedMovies);
+            HashSet<Integer> otherWatchedMoviesHS = (HashSet<Integer>) other.watchedMovies;
+            int similaritySum = 0;
+            for (Integer movie : watchedMoviesHS) {
+                if (otherWatchedMoviesHS.contains(movie)) {
+                    similaritySum += 1;
+                }
+            }
+            double similarity = similaritySum * 2 / (watchedMoviesHS.size() + otherWatchedMoviesHS.size());
+            return similarity > SIMILARITY_THRESHOLD;
         }
-        return true;
     }
 
 }
