@@ -1,35 +1,68 @@
 import org.roaringbitmap.RoaringBitmap;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.HashSet;
 
 public class Test {
 
     private static final int STD_NUM_USERS = 100;
     private static final int NUM_COMPARISONS = 100;
+    private static final int[] NUM_MOVIES = {1_000, 10_000, 100_000, 1_000_000, 10_000_000};
+    private static final double[] DENSITIES = {0.01, 0.03, 0.07, 0.1, 0.15, 0.2};
+
 
     public static void main(String[] args) {
-        RoaringBitmap rr = RoaringBitmap.bitmapOf(1,2,3,1000);
-        RoaringBitmap rr2 = new RoaringBitmap();
-        rr2.add(4000L,4255L);
-        rr.select(3); // would return the third value or 1000
-        rr.rank(2); // would return the rank of 2, which is index 1
-        rr.contains(1000); // will return true
-        rr.contains(7); // will return false
+        String densityLabels = "";
+        for (double d: DENSITIES) { densityLabels += "," + d; }
 
-        RoaringBitmap rror = RoaringBitmap.or(rr, rr2);// new bitmap
-        rr.or(rr2); //in-place computation
-        boolean equals = rror.equals(rr);// true
-        if(!equals) throw new RuntimeException("bug");
-        // number of values stored?
-        long cardinality = rr.getLongCardinality();
-        System.out.println(cardinality);
-        // a "forEach" is faster than this loop, but a loop is possible:
-        for(int i : rr) {
-            System.out.println(i);
+        try (PrintWriter writer = new PrintWriter("RoaringMemory.csv")) {
+        writer.println("Memory usage (MB)" + densityLabels);
+        for (int movie_num : NUM_MOVIES) {
+            String currentLine = NUM_MOVIES + " movies";
+            for (double density : DENSITIES) {
+                currentLine += "," + testMemory(true, movie_num, density);
+            }
+            writer.println(currentLine);
         }
+        } catch (Exception e) { System.out.println(e); }
+
+        try (PrintWriter writer = new PrintWriter("HashsetMemory.csv")) {
+        writer.println("Memory usage (MB)" + densityLabels);
+        for (int movie_num : NUM_MOVIES) {
+            String currentLine = NUM_MOVIES + " movies";
+            for (double density : DENSITIES) {
+                currentLine += "," + testMemory(false, movie_num, density);
+            }
+            writer.println(currentLine);
+        }
+        } catch (Exception e) { System.out.println(e); }
+
+        try (PrintWriter writer = new PrintWriter("RoaringRuntime.csv")) {
+        writer.println("Runtime (microseconds)" + densityLabels);
+        for (int movie_num : NUM_MOVIES) {
+            String currentLine = NUM_MOVIES + " movies";
+            for (double density : DENSITIES) {
+                currentLine += "," + testRuntime(true, movie_num, density);
+            }
+            writer.println(currentLine);
+        }
+        } catch (IOException e) { System.out.println(e); }
+
+        try (PrintWriter writer = new PrintWriter("HashsetRuntime.csv")) {
+        writer.println("Runtime (microseconds)" + densityLabels);
+        for (int movie_num : NUM_MOVIES) {
+            String currentLine = NUM_MOVIES + " movies";
+            for (double density : DENSITIES) {
+                currentLine += "," + testRuntime(false, movie_num, density);
+            }
+            writer.println(currentLine);
+        }
+        } catch (IOException e) { System.out.println(e); }
     }
 
-    private long testRuntime(boolean isRoaring, int numMovies, float density){
+    static private long testRuntime(boolean isRoaring, int numMovies, double density){
         // time finding users who have watched similar movies to another user.
 
         // set up tests
@@ -49,7 +82,7 @@ public class Test {
     }
 
     // memory monitoring code taken from HW 8/9 starter code
-    private long testMemory(boolean isRoaring, int numMovies, float density) throws InterruptedException{
+    static private long testMemory(boolean isRoaring, int numMovies, double density) throws InterruptedException{
         // record memory for finding users who have watched similar movies to another user.
 
         // set up tests
@@ -77,7 +110,7 @@ public class Test {
         return maxMemory;
     }
 
-    private void findSimilarUsers(User[] users){
+    static private void findSimilarUsers(User[] users){
         for (int i = 0; i < NUM_COMPARISONS; i++) {
             users[(int) (Math.random() * STD_NUM_USERS)].isSimilarUser(users[(int) (Math.random() * STD_NUM_USERS)]);
         }

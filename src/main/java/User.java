@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 
 public record User(boolean isRoaring,
-        int numMovies, float density,
+        int numMovies, double density,
         Object watchedMovies) {
 
     public static final double SIMILARITY_THRESHOLD = 0.5;
