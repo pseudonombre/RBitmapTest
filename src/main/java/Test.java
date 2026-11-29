@@ -5,6 +5,7 @@ import java.util.HashSet;
 public class Test {
 
     private static final int STD_NUM_USERS = 100;
+    private static final int NUM_COMPARISONS = 100;
 
     public static void main(String[] args) {
         RoaringBitmap rr = RoaringBitmap.bitmapOf(1,2,3,1000);
@@ -76,9 +77,10 @@ public class Test {
         return maxMemory;
     }
 
-    private HashSet findSimilarUsers(User[] users){
-        // TODO: WRITE
-        return new HashSet();
+    private void findSimilarUsers(User[] users){
+        for (int i = 0; i < NUM_COMPARISONS; i++) {
+            users[(int) (Math.random() * STD_NUM_USERS)].isSimilarUser(users[(int) (Math.random() * STD_NUM_USERS)]);
+        }
     }
 
     // MemoryMonitor Class taken from HW 8/9 starter code
