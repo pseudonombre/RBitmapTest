@@ -97,8 +97,9 @@ public class Test {
 
         // should make memory measurements less dependent on surrounding environment
         // STILL NOT DETERMINISTIC
+        Thread.sleep(100);
         System.gc();
-        Thread.sleep(1000);
+        Thread.sleep(100);
 
         MemoryMonitor memoryMonitor = new MemoryMonitor(100);
         Thread monitorThread = new Thread(memoryMonitor, "memory-monitor");
@@ -109,7 +110,7 @@ public class Test {
         // TODO: TEST
         findSimilarUsers(users);
 
-        Thread.sleep(1000);
+        Thread.sleep(100);
         memoryMonitor.stop();
         monitorThread.join();
 
